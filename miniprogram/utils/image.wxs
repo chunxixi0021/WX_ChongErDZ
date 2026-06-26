@@ -1,0 +1,70 @@
+/**
+ * WXS 图片 URL 过滤器 — 在模板渲染层面修正图片地址
+ * 解决真机调试时 localhost 相对路径无法加载的问题
+ * 注意：更换 WiFi 后需同步修改 BASE 为当前电脑局域网 IP
+ */
+
+var BASE = 'http://172.19.88.42:8088';
+
+/**
+ * 修正图片 URL
+ * /uploads/xxx     → BASE + /uploads/xxx
+ * 旧IP/uploads/xxx → BASE + /uploads/xxx（自动提取路径）
+ * /static/xxx      → 不变（小程序本地文件）
+ * 空值              → 占位图
+ */
+var fix = function(url) {
+  if (!url) {
+    return '/static/images/avatar.png';
+  }
+
+  // 小程序本地文件 → 不变
+  if (url.indexOf('/static/') === 0 || url.indexOf('/images/') === 0) {
+    return url;
+  }
+
+  // 后端上传文件（相对路径）→ 补全
+  if (url.indexOf('/uploads/') === 0) {
+    return BASE + url;
+  }
+
+  // 任何 HTTP 地址包含 /uploads/ → 提取路径拼上当前 BASE
+  // 解决换 WiFi 后数据库存了旧 IP 地址的图片无法加载
+  if ((url.indexOf('http://') === 0 || url.indexOf('https://') === 0) && url.indexOf('/uploads/') !== -1) {
+    var pathStart = url.indexOf('/uploads/');
+    return BASE + url.substring(pathStart);
+  }
+
+  // localhost / 127.0.0.1 → 替换为局域网 IP（兜底）
+  if (url.indexOf('localhost') !== -1) {
+    var protoEnd = url.indexOf('://');
+    if (protoEnd !== -1) {
+      var portIdx = url.indexOf(':', protoEnd + 4);
+      if (portIdx !== -1) {
+        var afterPort = url.indexOf('/', portIdx);
+        if (afterPort === -1) afterPort = url.length;
+        return BASE + url.substring(afterPort);
+      }
+    }
+    return url;
+  }
+
+  if (url.indexOf('127.0.0.1') !== -1) {
+    var pEnd = url.indexOf('://');
+    if (pEnd !== -1) {
+      var pIdx = url.indexOf(':', pEnd + 4);
+      if (pIdx !== -1) {
+        var aPort = url.indexOf('/', pIdx);
+        if (aPort === -1) aPort = url.length;
+        return BASE + url.substring(aPort);
+      }
+    }
+    return url;
+  }
+
+  return url;
+};
+
+module.exports = {
+  fix: fix
+};

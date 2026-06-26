@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/category/category",
+    "pages/custom/custom",
+    "pages/cart/cart",
+    "pages/order/order",
+    "pages/order-list/order-list",
+    "pages/order-detail/order-detail",
+    "pages/comment/comment",
+    "pages/pet/pet",
+    "pages/pet-add/pet-add",
+    "pages/profile/profile",
+    "pages/login/login",
+    "pages/tryon/tryon"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#7A9E6B",
+    "navigationBarTitleText": "🌿 宠儿定制",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F7F4ED"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#B5AF98",
+    "selectedColor": "#7A9E6B",
+    "backgroundColor": "#7A9E6B",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "购物车"
+      },
+      {
+        "pagePath": "pages/order-list/order-list",
+        "text": "订单"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

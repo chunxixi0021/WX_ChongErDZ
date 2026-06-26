@@ -1,0 +1,112 @@
+/* 🌿 添加/编辑宠物 */
+.form-card {
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  padding: 44rpx;
+  box-shadow: var(--shadow-lg);
+  border: 1rpx solid var(--border);
+}
+.form-title {
+  display: block;
+  font-size: 38rpx;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 44rpx;
+  color: var(--text);
+}
+.form-item { margin-bottom: 34rpx; }
+.label {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text);
+  margin-bottom: 14rpx;
+  font-weight: 500;
+}
+.required { color: var(--accent-dark); }
+
+.form-item input,
+.picker {
+  width: 100%;
+  height: 84rpx;
+  background: var(--bg);
+  border-radius: var(--radius-lg);
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  border: 1rpx solid var(--border);
+  color: var(--text);
+  transition: border-color 0.2s;
+}
+.form-item input:focus { border-color: var(--primary-light); }
+
+.picker {
+  display: flex;
+  align-items: center;
+  color: var(--text);
+}
+
+.radio-group { display: flex; }
+.radio {
+  display: flex;
+  align-items: center;
+  margin-right: 48rpx;
+  font-size: 28rpx;
+  color: var(--text);
+}
+.radio radio { margin-right: 14rpx; }
+
+/* 头像上传 */
+.avatar-upload {
+  width: 180rpx;
+  height: 180rpx;
+  border: 3rpx dashed var(--primary-light);
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(184,212,168,0.06);
+  transition: all 0.2s ease;
+}
+.avatar-upload:active { transform: scale(0.95); background: rgba(184,212,168,0.14); }
+.avatar-preview { width: 100%; height: 100%; }
+.avatar-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.avatar-icon { font-size: 52rpx; color: var(--primary-light); line-height: 1; }
+.avatar-tip { font-size: 20rpx; color: var(--text-lighter); margin-top: 6rpx; }
+
+/* 尺寸区域 */
+.size-section {
+  margin: 44rpx 0;
+  padding: 28rpx;
+  background: rgba(184,212,168,0.10);
+  border-radius: var(--radius-lg);
+  border: 1rpx dashed var(--primary-light);
+}
+.section-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 22rpx;
+  color: var(--primary-dark);
+}
+.size-row { display: flex; justify-content: space-between; }
+.size-input { width: 30%; }
+.size-input .size-label {
+  font-size: 24rpx;
+  color: var(--text-light);
+  margin-bottom: 10rpx;
+  display: block;
+}
+.size-input input {
+  width: 100%;
+  height: 76rpx;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 0 18rpx;
+  font-size: 28rpx;
+  text-align: center;
+  box-sizing: border-box;
+  border: 1rpx solid var(--border);
+  color: var(--text);
+}
+.submit-btn { margin-top: 44rpx; }

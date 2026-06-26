@@ -1,0 +1,67 @@
+<wxs module="img" src="../../utils/image.wxs"></wxs>
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <text class="search-icon">🔍</text>
+      <input placeholder="搜索款式、面料、图案..." value="{{keyword}}" bindinput="onSearchInput" confirm-type="search" bindconfirm="doSearch"/>
+    </view>
+  </view>
+
+  <!-- 分类标签 -->
+  <view class="category-tabs">
+    <view class="tab-item {{activeTab==='style'?'active':''}}" bindtap="switchTab" data-tab="style">
+      <text>👕 款式</text>
+    </view>
+    <view class="tab-item {{activeTab==='fabric'?'active':''}}" bindtap="switchTab" data-tab="fabric">
+      <text>🧵 面料</text>
+    </view>
+    <view class="tab-item {{activeTab==='pattern'?'active':''}}" bindtap="switchTab" data-tab="pattern">
+      <text>🎨 图案</text>
+    </view>
+  </view>
+
+  <!-- 款式列表 -->
+  <view wx:if="{{activeTab==='style'}}" class="item-list">
+    <view class="item-card tappable" wx:for="{{styles}}" wx:key="id" bindtap="goCustom" data-id="{{item.id}}" data-type="style">
+      <image class="item-img" src="{{img.fix(item.image)}}" mode="aspectFill" lazy-load/>
+      <view class="item-info">
+        <text class="item-name">{{item.name}}</text>
+        <text class="item-desc">{{item.description || item.category}}</text>
+        <view class="item-bottom">
+          <view class="item-price">
+            <text class="price-symbol">¥</text>
+            <text class="price-num">{{item.price}}</text>
+          </view>
+          <view class="item-btn">去定制</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 面料列表 -->
+  <view wx:if="{{activeTab==='fabric'}}" class="item-list">
+    <view class="fabric-card tappable" wx:for="{{fabrics}}" wx:key="id">
+      <view class="fabric-color" style="background: {{item.colorCode}};"></view>
+      <view class="fabric-info">
+        <text class="fabric-name">{{item.name}}</text>
+        <text class="fabric-color-name">{{item.color}}</text>
+        <text class="fabric-extra" wx:if="{{item.extraPrice>0}}">+¥{{item.extraPrice}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图案列表 -->
+  <view wx:if="{{activeTab==='pattern'}}" class="pattern-grid">
+    <view class="pattern-item tappable" wx:for="{{patterns}}" wx:key="id">
+      <image class="pattern-img" src="{{img.fix(item.image)}}" mode="aspectFit" lazy-load/>
+      <text class="pattern-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{(activeTab==='style' && styles.length===0) || (activeTab==='fabric' && fabrics.length===0) || (activeTab==='pattern' && patterns.length===0)}}">
+    <text>🍃 暂无数据</text>
+  </view>
+
+  <view class="leaf-divider">🌿 ✨ 🌿</view>
+</view>

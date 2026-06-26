@@ -1,0 +1,70 @@
+<wxs module="img" src="../../utils/image.wxs"></wxs>
+<view class="container">
+  <!-- Canvas 预览区域 -->
+  <view class="canvas-wrapper">
+    <canvas type="2d" id="tryonCanvas" class="tryon-canvas"
+      bindtouchstart="onCanvasTouchStart"
+      bindtouchmove="onCanvasTouchMove"
+      bindtouchend="onCanvasTouchEnd"/>
+    <!-- 无照片时的占位提示 -->
+    <view class="photo-placeholder" wx:if="{{!petPhotoPath}}">
+      <view class="placeholder-inner">
+        <text class="placeholder-icon">🐾</text>
+        <text class="placeholder-text">选择一张宠物照片开始试穿</text>
+      </view>
+    </view>
+    <!-- 操作提示 -->
+    <view class="gesture-hint" wx:if="{{petPhotoPath}}">
+      <text>👆 单指拖动 · 🤏 双指缩放旋转</text>
+    </view>
+  </view>
+
+  <!-- 照片选择栏 -->
+  <view class="photo-bar">
+    <button class="btn-photo tappable" bindtap="choosePhoto">
+      <text wx:if="{{!petPhotoPath}}">📷 选择照片</text>
+      <text wx:else>📷 更换照片</text>
+    </button>
+    <button class="btn-reset tappable" bindtap="resetTransform" wx:if="{{petPhotoPath}}">↺ 重置</button>
+  </view>
+
+  <!-- 调整滑块（有照片时显示） -->
+  <view class="sliders-panel" wx:if="{{petPhotoPath}}">
+    <!-- 缩放 -->
+    <view class="slider-row">
+      <text class="slider-label">缩放</text>
+      <slider class="slider" min="0.3" max="3.0" step="0.05" value="{{clothingScale}}"
+        activeColor="#7A9E6B" backgroundColor="#E8E3D5" block-size="20"
+        bindchange="onScaleChange" show-value value="{{clothingScale}}"/>
+    </view>
+
+    <!-- 旋转 -->
+    <view class="slider-row">
+      <text class="slider-label">旋转</text>
+      <slider class="slider" min="-180" max="180" step="1" value="{{clothingRotation}}"
+        activeColor="#7A9E6B" backgroundColor="#E8E3D5" block-size="20"
+        bindchange="onRotateChange" show-value value="{{clothingRotation}}"/>
+    </view>
+
+    <!-- 不透明度 -->
+    <view class="slider-row">
+      <text class="slider-label">透明度</text>
+      <slider class="slider" min="0.2" max="1.0" step="0.05" value="{{clothingOpacity}}"
+        activeColor="#7A9E6B" backgroundColor="#E8E3D5" block-size="20"
+        bindchange="onOpacityChange" show-value value="{{clothingOpacity}}"/>
+    </view>
+  </view>
+
+  <!-- 服装信息展示 -->
+  <view class="clothing-info" wx:if="{{selectedStyle.name}}">
+    <text class="info-text">👔 {{selectedStyle.name}}</text>
+    <text class="info-text" wx:if="{{selectedFabric.name}}">· {{selectedFabric.name}}/{{selectedFabric.color}}</text>
+    <text class="info-text" wx:if="{{selectedPattern.name}}">· {{selectedPattern.name}}</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar">
+    <button class="btn-outline tappable" bindtap="doApply">✅ 应用到定制</button>
+    <button class="btn-primary tappable" bindtap="doExport">📥 导出图片</button>
+  </view>
+</view>

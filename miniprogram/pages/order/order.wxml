@@ -1,0 +1,59 @@
+<wxs module="img" src="../../utils/image.wxs"></wxs>
+<view class="container">
+  <text class="page-title">📦 确认订单</text>
+
+  <!-- 收货信息 -->
+  <view class="card">
+    <text class="card-title">收货信息</text>
+    <view class="form-row">
+      <text class="row-label">收货人</text>
+      <input placeholder="请输入姓名" value="{{receiver.name}}" bindinput="onInput" data-field="name"/>
+    </view>
+    <view class="form-row">
+      <text class="row-label">手机号</text>
+      <input placeholder="请输入手机号" value="{{receiver.phone}}" bindinput="onInput" data-field="phone"/>
+    </view>
+    <view class="form-row">
+      <text class="row-label">地址</text>
+      <input placeholder="请输入收货地址" value="{{receiver.address}}" bindinput="onInput" data-field="address"/>
+    </view>
+  </view>
+
+  <!-- 选择宠物 -->
+  <view class="card">
+    <text class="card-title">选择宠物</text>
+    <picker bindchange="onPetChange" value="{{petIndex}}" range="{{petNames}}">
+      <view class="picker-row">
+        <text>{{selectedPet.name || '请选择宠物'}}</text>
+        <text class="picker-arrow">></text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 订单商品 -->
+  <view class="card">
+    <text class="card-title">订单商品</text>
+    <view class="order-item" wx:for="{{carts}}" wx:key="id">
+      <image class="item-img" src="{{img.fix(item.previewImage)}}" mode="aspectFill"/>
+      <view class="item-info">
+        <text class="item-name">款式 #{{item.styleId}}</text>
+        <text class="item-attr" wx:if="{{item.customText}}">文字: {{item.customText}}</text>
+        <text class="item-price">¥{{item.totalPrice}} x{{item.quantity}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="card">
+    <text class="card-title">订单备注</text>
+    <textarea class="remark-input" placeholder="如有特殊要求请填写" value="{{remark}}" bindinput="onRemarkInput"/>
+  </view>
+
+  <!-- 价格汇总 -->
+  <view class="total-bar">
+    <text class="total-label">应付总额</text>
+    <text class="total-num">¥{{totalPrice}}</text>
+  </view>
+
+  <button class="btn-primary submit-btn" bindtap="submitOrder">提交订单</button>
+</view>

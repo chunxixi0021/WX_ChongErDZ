@@ -1,0 +1,62 @@
+<wxs module="img" src="../../utils/image.wxs"></wxs>
+<view class="container tab-page">
+  <!-- 顶部操作栏 -->
+  <view class="cart-toolbar" wx:if="{{carts.length > 0}}">
+    <view class="select-all-row tappable" bindtap="toggleSelectAll">
+      <view class="checkbox {{selectAll?'checked':''}}">
+        <text wx:if="{{selectAll}}">✓</text>
+      </view>
+      <text class="select-all-text">{{selectAll ? '取消全选' : '全选'}}（{{carts.length}}件）</text>
+    </view>
+    <view class="batch-delete tappable" bindtap="deleteSelected" wx:if="{{selectedIds.length > 0}}">
+      <text>🗑 删除选中({{selectedIds.length}})</text>
+    </view>
+  </view>
+
+  <view class="cart-list" wx:if="{{carts.length > 0}}">
+    <view class="cart-item {{item._checked ? 'selected' : ''}}" wx:for="{{carts}}" wx:key="id">
+      <!-- 勾选框 -->
+      <view class="cart-check tappable" bindtap="toggleSelect" data-id="{{item.id}}">
+        <view class="checkbox {{item._checked ? 'checked' : ''}}">
+          <text wx:if="{{item._checked}}">✓</text>
+        </view>
+      </view>
+
+      <view class="cart-content">
+        <image class="cart-img" src="{{img.fix(item.previewImage || item.styleImage)}}" mode="aspectFill"/>
+        <view class="cart-info">
+          <text class="cart-name">🎨 {{item.styleName || '款式 #'+item.styleId}}</text>
+          <text class="cart-attr" wx:if="{{item.fabricId}}">🧵 面料: {{item.fabricName || ''}} {{item.fabricColor || ''}}</text>
+          <text class="cart-attr" wx:if="{{item.patternId}}">🖼 图案: {{item.patternName || '图案 #'+item.patternId}}</text>
+          <text class="cart-attr" wx:if="{{item.customText}}">✏️ 文字: {{item.customText}}</text>
+          <view class="cart-bottom">
+            <text class="cart-price">¥{{item.totalPrice}}</text>
+            <view class="quantity-bar">
+              <view class="qty-btn tappable" bindtap="changeQty" data-id="{{item.id}}" data-delta="-1">−</view>
+              <text class="qty-num">{{item.quantity}}</text>
+              <view class="qty-btn tappable" bindtap="changeQty" data-id="{{item.id}}" data-delta="1">+</view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="cart-delete tappable" bindtap="deleteItem" data-id="{{item.id}}">🗑</view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text>🛒 购物车是空的~</text>
+    <text style="display:block;margin-top:16rpx;font-size:26rpx;color:var(--text-lighter)">快去定制专属宠物服装吧</text>
+    <button class="btn-primary mt-24" style="width:320rpx;" bindtap="goCustom">🌿 去定制</button>
+  </view>
+
+  <view class="leaf-divider" wx:if="{{carts.length > 0}}">🍃 🛒 🍃</view>
+
+  <!-- 底部结算栏 -->
+  <view class="checkout-bar" wx:if="{{carts.length > 0}}">
+    <view class="total-info">
+      <text class="total-label">已选{{selectedIds.length}}件 · 合计：</text>
+      <text class="total-price">¥{{totalPrice}}</text>
+    </view>
+    <button class="checkout-btn" bindtap="goCheckout">去结算 ›</button>
+  </view>
+</view>

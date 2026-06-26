@@ -1,0 +1,68 @@
+<wxs module="img" src="../../utils/image.wxs"></wxs>
+<view class="container">
+  <view class="form-card">
+    <text class="form-title">{{isEdit ? '编辑宠物' : '添加宠物'}}</text>
+
+    <!-- 头像上传 -->
+    <view class="form-item">
+      <text class="label">宠物头像</text>
+      <view class="avatar-upload" bindtap="chooseAvatar">
+        <image wx:if="{{form.avatar}}" class="avatar-preview" src="{{img.fix(form.avatar)}}" mode="aspectFill"/>
+        <view wx:else class="avatar-placeholder">
+          <text class="avatar-icon">+</text>
+          <text class="avatar-tip">点击上传头像</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">宠物名称 <text class="required">*</text></text>
+      <input placeholder="请输入宠物名称" value="{{form.name}}" bindinput="onInput" data-field="name"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">宠物类型</text>
+      <picker bindchange="onTypeChange" value="{{typeIndex}}" range="{{typeList}}">
+        <view class="picker">{{form.type || '请选择'}} ></view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">品种</text>
+      <input placeholder="如：金毛、英短" value="{{form.breed}}" bindinput="onInput" data-field="breed"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">性别</text>
+      <radio-group bindchange="onGenderChange" class="radio-group">
+        <label class="radio"><radio value="1" checked="{{form.gender===1}}"/>公</label>
+        <label class="radio"><radio value="2" checked="{{form.gender===2}}"/>母</label>
+      </radio-group>
+    </view>
+
+    <view class="form-item">
+      <text class="label">体重(kg)</text>
+      <input type="digit" placeholder="请输入体重" value="{{form.weight}}" bindinput="onInput" data-field="weight"/>
+    </view>
+
+    <view class="size-section">
+      <text class="section-label">📏 尺寸信息</text>
+      <view class="size-row">
+        <view class="size-input">
+          <text class="size-label">颈围(cm)</text>
+          <input type="digit" placeholder="0.0" value="{{form.neckSize}}" bindinput="onInput" data-field="neckSize"/>
+        </view>
+        <view class="size-input">
+          <text class="size-label">胸围(cm)</text>
+          <input type="digit" placeholder="0.0" value="{{form.chestSize}}" bindinput="onInput" data-field="chestSize"/>
+        </view>
+        <view class="size-input">
+          <text class="size-label">背长(cm)</text>
+          <input type="digit" placeholder="0.0" value="{{form.backLength}}" bindinput="onInput" data-field="backLength"/>
+        </view>
+      </view>
+    </view>
+
+    <button class="btn-primary submit-btn" bindtap="submit">{{isEdit ? '保存修改' : '确认添加'}}</button>
+  </view>
+</view>

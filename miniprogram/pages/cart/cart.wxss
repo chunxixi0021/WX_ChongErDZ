@@ -1,0 +1,159 @@
+/* 🌿 购物车 */
+.cart-list { padding-bottom: 200rpx; }
+
+/* 顶部工具栏 */
+.cart-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 28rpx;
+  margin-bottom: 16rpx;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  border: 1rpx solid var(--border);
+}
+.select-all-row { display: flex; align-items: center; }
+.select-all-text { font-size: 26rpx; color: var(--text); font-weight: 500; margin-left: 12rpx; }
+.batch-delete { font-size: 26rpx; color: var(--accent-dark); font-weight: 500; }
+
+/* 自定义勾选框 */
+.checkbox {
+  width: 56rpx;
+  height: 56rpx;
+  border: 3rpx solid #D0CDC0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background: #fff;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+}
+.checkbox.checked {
+  background: #7A9E6B;
+  border-color: #5D8A4E;
+  box-shadow: 0 0 0 6rpx rgba(122,158,107,0.18);
+  transform: scale(1.06);
+}
+.checkbox.checked text {
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+/* 购物车项 */
+.cart-item {
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--shadow);
+  border: 3rpx solid transparent;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: flex-start;
+}
+.cart-item.selected {
+  border-color: #7A9E6B;
+  background: rgba(184,212,168,0.10);
+  box-shadow: 0 4rpx 16rpx rgba(122,158,107,0.15);
+}
+.cart-item:active { transform: scale(0.98); }
+.cart-check {
+  margin-right: 20rpx;
+  margin-top: 50rpx;
+  flex-shrink: 0;
+}
+.cart-content { display: flex; align-items: flex-start; flex: 1; min-width: 0; }
+.cart-img {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  margin-right: 18rpx;
+  border: 1rpx solid var(--border);
+  flex-shrink: 0;
+}
+.cart-info { flex: 1; min-width: 0; }
+.cart-name { display: block; font-size: 30rpx; font-weight: 600; margin-bottom: 6rpx; color: var(--text); }
+.cart-attr { display: block; font-size: 24rpx; color: var(--text-light); margin-bottom: 4rpx; }
+.cart-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 16rpx; }
+.cart-price { font-size: 34rpx; color: var(--secondary); font-weight: 700; }
+
+/* 数量加减 */
+.quantity-bar {
+  display: flex;
+  align-items: center;
+  border: 1rpx solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg);
+}
+.qty-btn {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  background: var(--card);
+  color: var(--text);
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+.qty-btn:active { background: var(--primary-light); color: var(--primary-dark); }
+.qty-num {
+  width: 64rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cart-delete {
+  font-size: 36rpx;
+  color: var(--text-lighter);
+  padding: 8rpx;
+  flex-shrink: 0;
+  margin-left: 8rpx;
+  transition: opacity 0.2s;
+}
+.cart-delete:active { opacity: 0.5; }
+
+/* 底部结算栏 — 浮在胶囊 TabBar 上方 */
+.checkout-bar {
+  position: fixed;
+  bottom: 75px;
+  left: 16px;
+  right: 16px;
+  height: 96rpx;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28rpx;
+  box-sizing: border-box;
+  border-radius: 60rpx;
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+}
+.total-info { display: flex; align-items: baseline; }
+.total-label { font-size: 28rpx; color: var(--text); font-weight: 500; }
+.total-price { font-size: 42rpx; color: var(--secondary); font-weight: 700; }
+.checkout-btn {
+  background: linear-gradient(135deg, #8AB86D, #6B9A5A);
+  color: #fff;
+  font-size: 28rpx;
+  padding: 14rpx 36rpx;
+  border-radius: 44rpx;
+  border: none;
+  line-height: 1.5;
+  font-weight: 600;
+  box-shadow: 0 4rpx 16rpx rgba(122,158,107,0.30);
+  letter-spacing: 1rpx;
+  white-space: nowrap;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.checkout-btn::after { border: none; }
+.checkout-btn:active { transform: scale(0.96); opacity: 0.92; }

@@ -1,0 +1,231 @@
+/* 🌿 森系童话 — 全局样式 */
+page {
+  --primary: #7A9E6B;
+  --primary-dark: #5C7D4E;
+  --primary-light: #B8D4A8;
+  --secondary: #E8A87C;
+  --secondary-light: #F5D5B8;
+  --accent: #F0C0C8;
+  --accent-dark: #E8A0AC;
+  --sky: #A8D8EA;
+  --sky-light: #D4EEF5;
+  --bg: #F7F4ED;
+  --white: #FFFDF7;
+  --card: #FFFDF7;
+  --text: #5A5442;
+  --text-light: #8B8570;
+  --text-lighter: #B5AF98;
+  --border: #E8E3D5;
+  --border-dashed: #D4CFBE;
+  --radius: 16rpx;
+  --radius-lg: 28rpx;
+  --radius-xl: 36rpx;
+  --shadow: 0 6rpx 24rpx rgba(120,100,70,0.10);
+  --shadow-lg: 0 10rpx 36rpx rgba(120,100,70,0.13);
+  background-color: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--text);
+  background-image: radial-gradient(circle at 10% 20%, rgba(184,212,168,0.12) 0%, transparent 50%),
+                    radial-gradient(circle at 90% 80%, rgba(245,213,184,0.10) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* ========== 交互效果 ========== */
+.tappable {
+  transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.tappable:active {
+  transform: scale(0.96);
+  opacity: 0.88;
+}
+
+/* ========== 容器 ========== */
+.container {
+  padding: 24rpx;
+}
+
+/* Tab 页面 — 底部留白避开悬浮胶囊 TabBar */
+/* TabBar 高度 94rpx + bottom 16px + safe-area */
+.container.tab-page {
+  padding-bottom: 180rpx;
+}
+
+/* ========== 卡片 ========== */
+.card {
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: var(--shadow);
+  border: 1rpx solid var(--border);
+  transition: all 0.3s ease;
+}
+
+/* ========== 按钮 ========== */
+.btn-primary {
+  background: linear-gradient(135deg, #8AB86D, #6B9A5A);
+  color: var(--white);
+  border-radius: 48rpx;
+  font-size: 30rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  text-align: center;
+  border: none;
+  box-shadow: 0 6rpx 20rpx rgba(122,158,107,0.30);
+  transition: all 0.2s ease;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+}
+.btn-primary::after {
+  border: none;
+}
+.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 3rpx 10rpx rgba(122,158,107,0.25);
+}
+
+.btn-outline {
+  background: var(--card);
+  color: var(--primary);
+  border: 2rpx dashed var(--primary-light);
+  border-radius: 48rpx;
+  font-size: 28rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+.btn-outline::after {
+  border: none;
+}
+.btn-outline:active {
+  background: rgba(184,212,168,0.18);
+  transform: scale(0.97);
+}
+
+/* ========== 文字工具类 ========== */
+.text-primary { color: var(--primary); }
+.text-secondary { color: var(--secondary); }
+.text-light { color: var(--text-light); }
+.text-lighter { color: var(--text-lighter); }
+.text-accent { color: var(--accent-dark); }
+
+/* ========== 弹性布局 ========== */
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-column { display: flex; flex-direction: column; }
+
+/* ========== 间距 ========== */
+.mt-16 { margin-top: 16rpx; }
+.mt-24 { margin-top: 24rpx; }
+.mb-16 { margin-bottom: 16rpx; }
+.mb-24 { margin-bottom: 24rpx; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+/* ========== 空状态 ========== */
+.empty-state {
+  padding: 120rpx 48rpx;
+  text-align: center;
+  color: var(--text-lighter);
+}
+.empty-state image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.4;
+}
+
+/* ========== 通用列表项 ========== */
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx;
+  background: var(--card);
+  border-bottom: 1rpx solid var(--border);
+  transition: background 0.2s;
+}
+.list-item:active {
+  background: rgba(184,212,168,0.10);
+}
+.list-item:last-child {
+  border-bottom: none;
+}
+.list-item image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: var(--radius);
+  margin-right: 24rpx;
+  background: var(--bg);
+}
+
+.list-item .info {
+  flex: 1;
+}
+.list-item .title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+  color: var(--text);
+}
+.list-item .desc {
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+
+/* ========== 标签 ========== */
+.tag {
+  display: inline-block;
+  padding: 4rpx 18rpx;
+  font-size: 22rpx;
+  border-radius: 20rpx;
+  margin-right: 12rpx;
+}
+.tag-primary {
+  background: rgba(184,212,168,0.30);
+  color: var(--primary-dark);
+}
+.tag-default {
+  background: rgba(184,168,148,0.15);
+  color: var(--text-light);
+}
+.tag-warm {
+  background: rgba(245,213,184,0.35);
+  color: #C88040;
+}
+
+/* ========== 装饰分割线 ========== */
+.leaf-divider {
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 32rpx;
+  letter-spacing: 16rpx;
+  color: var(--primary-light);
+  opacity: 0.7;
+}
+
+/* ========== 标题装饰 ========== */
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding: 0 8rpx;
+}
+.section-header .deco {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+.section-header .title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text);
+  flex: 1;
+}
+.section-header .more {
+  font-size: 26rpx;
+  color: var(--secondary);
+}
+.section-header .more:active {
+  opacity: 0.7;
+}

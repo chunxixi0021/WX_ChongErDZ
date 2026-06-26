@@ -1,0 +1,40 @@
+<!-- 🎨 TabBar — 贴底通栏 -->
+<view class="tab-bar">
+  <view class="tab-list">
+    <!-- 首页 -->
+    <view class="tab-item {{selected===0?'active':''}}" bindtap="switchTab" data-index="0" data-path="/pages/index/index">
+      <view class="tab-icon">
+        <text wx:if="{{selected===0}}" class="icon-active">🏠</text>
+        <text wx:else class="icon">🏠</text>
+      </view>
+      <text class="tab-text">首页</text>
+    </view>
+
+    <!-- 购物车 -->
+    <view class="tab-item {{selected===1?'active':''}}" bindtap="switchTab" data-index="1" data-path="/pages/cart/cart">
+      <view class="tab-icon">
+        <text wx:if="{{selected===1}}" class="icon-active">🛒</text>
+        <text wx:else class="icon">🛒</text>
+      </view>
+      <text class="tab-text">购物车</text>
+    </view>
+
+    <!-- 订单 -->
+    <view class="tab-item {{selected===2?'active':''}}" bindtap="switchTab" data-index="2" data-path="/pages/order-list/order-list">
+      <view class="tab-icon">
+        <text wx:if="{{selected===2}}" class="icon-active">📋</text>
+        <text wx:else class="icon">📋</text>
+      </view>
+      <text class="tab-text">订单</text>
+    </view>
+
+    <!-- 我的 -->
+    <view class="tab-item {{selected===3?'active':''}}" bindtap="switchTab" data-index="3" data-path="/pages/profile/profile">
+      <view class="tab-icon">
+        <text wx:if="{{selected===3}}" class="icon-active">👤</text>
+        <text wx:else class="icon">👤</text>
+      </view>
+      <text class="tab-text">我的</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,38 @@
+<view class="container tab-page">
+  <!-- 状态筛选 -->
+  <scroll-view scroll-x class="status-tabs">
+    <view class="tab-item {{activeStatus===-1?'active':''}}" bindtap="filterStatus" data-status="-1">全部</view>
+    <view class="tab-item {{activeStatus===0?'active':''}}" bindtap="filterStatus" data-status="0">待支付</view>
+    <view class="tab-item {{activeStatus===1?'active':''}}" bindtap="filterStatus" data-status="1">设计中</view>
+    <view class="tab-item {{activeStatus===2?'active':''}}" bindtap="filterStatus" data-status="2">生产中</view>
+    <view class="tab-item {{activeStatus===3?'active':''}}" bindtap="filterStatus" data-status="3">已发货</view>
+    <view class="tab-item {{activeStatus===4?'active':''}}" bindtap="filterStatus" data-status="4">已完成</view>
+  </scroll-view>
+
+  <view class="order-list" wx:if="{{orders.length > 0}}">
+    <view class="order-card tappable" wx:for="{{orders}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="order-header">
+        <text class="order-no">📋 {{item.orderNo}}</text>
+        <text class="order-status" style="color: {{item.statusColor}};">{{item.statusText}}</text>
+      </view>
+      <view class="order-body">
+        <text class="order-amount">¥{{item.payAmount || item.totalAmount}}</text>
+        <text class="order-time">{{item.createTime}}</text>
+      </view>
+      <view class="order-actions" wx:if="{{item.orderStatus === 0}}">
+        <view class="action-btn pay tappable" catchtap="doPay" data-id="{{item.id}}">💳 立即支付</view>
+        <view class="action-btn cancel tappable" catchtap="doCancel" data-id="{{item.id}}">取消订单</view>
+      </view>
+      <view class="order-actions" wx:if="{{item.orderStatus === 4}}">
+        <view class="action-btn comment tappable" catchtap="goComment" data-id="{{item.id}}" data-no="{{item.orderNo}}">⭐ 去评价</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text>📭 暂无订单</text>
+    <text style="display:block;margin-top:16rpx;font-size:26rpx;color:var(--text-lighter)">去定制一件宠物服装吧</text>
+  </view>
+
+  <view class="leaf-divider">🍃 📦 🍃</view>
+</view>

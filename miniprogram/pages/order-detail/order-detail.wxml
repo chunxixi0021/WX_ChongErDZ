@@ -1,0 +1,98 @@
+<view class="container">
+  <block wx:if="{{loading}}">
+    <view class="empty-state">
+      <text>⏳ 加载中...</text>
+    </view>
+  </block>
+  <block wx:else>
+    <!-- 状态栏 -->
+    <view class="status-bar">
+      <text class="status-text" style="color: {{order.statusColor}};">{{order.statusText}}</text>
+      <text class="status-desc">{{order.orderStatus===0?'请尽快支付订单':order.orderStatus===4?'订单已完成':'订单处理中'}}</text>
+    </view>
+
+    <!-- 收货信息 -->
+    <view class="card">
+      <text class="card-title">📦 收货信息</text>
+      <view class="info-row">
+        <text class="info-label">收货人</text>
+        <text class="info-value">{{order.receiverName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">手机号</text>
+        <text class="info-value">{{order.receiverPhone}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">收货地址</text>
+        <text class="info-value">{{order.receiverAddress}}</text>
+      </view>
+    </view>
+
+    <!-- 订单信息 -->
+    <view class="card">
+      <text class="card-title">📋 订单信息</text>
+      <view class="info-row">
+        <text class="info-label">订单编号</text>
+        <text class="info-value">{{order.orderNo}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">下单时间</text>
+        <text class="info-value">{{order.createTime}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.payTime}}">
+        <text class="info-label">支付时间</text>
+        <text class="info-value">{{order.payTime}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.expressNo}}">
+        <text class="info-label">快递单号</text>
+        <text class="info-value">{{order.expressNo}}</text>
+      </view>
+    </view>
+
+    <!-- 价格明细 -->
+    <view class="card">
+      <text class="card-title">💰 价格明细</text>
+      <view class="price-row">
+        <text>商品总额</text>
+        <text>¥{{order.totalAmount}}</text>
+      </view>
+      <view class="price-row total">
+        <text>实付金额</text>
+        <text class="total-num">¥{{order.payAmount}}</text>
+      </view>
+    </view>
+
+    <!-- 评价展示区 -->
+    <view class="card" wx:if="{{comments.length > 0}}">
+      <text class="card-title">⭐ 订单评价（{{comments.length}}条）</text>
+      <view class="order-comment" wx:for="{{comments}}" wx:key="id">
+        <view class="comment-stars">
+          <text class="star active" wx:for="{{item.rating}}" wx:key="*this">★</text>
+        </view>
+        <text class="comment-text">{{item.content}}</text>
+        <view class="comment-imgs" wx:if="{{item.images}}">
+          <image wx:for="{{item.images.split(',')}}" wx:key="*this" wx:if="{{item}}"
+            src="{{item}}" mode="aspectFill" class="c-img"
+            bindtap="previewCommentImg" data-urls="{{item.images.split(',')}}" data-current="{{item}}"/>
+        </view>
+        <view class="comment-reply-box" wx:if="{{item.reply}}">
+          <text class="reply-tag">💬 商家回复</text>
+          <text class="reply-text">{{item.reply}}</text>
+        </view>
+        <text class="comment-date">{{item.createTime}}</text>
+      </view>
+    </view>
+
+    <!-- 操作栏 -->
+    <view class="action-bar" wx:if="{{order.orderStatus === 0}}">
+      <button class="btn-primary" bindtap="doPay">💳 立即支付</button>
+      <button class="btn-outline" bindtap="doCancel">取消订单</button>
+    </view>
+    <view class="action-bar" wx:if="{{order.orderStatus === 4 && !hasCommented}}">
+      <button class="btn-primary" bindtap="goComment">⭐ 去评价</button>
+    </view>
+    <view class="action-bar" wx:if="{{order.orderStatus === 4 && hasCommented}}">
+      <text class="commented-tip">✅ 已评价</text>
+    </view>
+  </block>
+</view>

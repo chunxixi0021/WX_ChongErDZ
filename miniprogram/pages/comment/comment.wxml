@@ -1,0 +1,91 @@
+<view class="container">
+  <!-- 发表评价卡片 -->
+  <view class="comment-card" wx:if="{{orderId}}">
+    <text class="card-title">✍️ 发表评价</text>
+    <text class="order-no">订单号: {{orderNo}}</text>
+
+    <!-- 星级评分 -->
+    <view class="rating-row">
+      <text class="rating-label">评分</text>
+      <view class="stars">
+        <text class="star tappable {{rating>=item?'active':''}}" wx:for="[1,2,3,4,5]" wx:key="*this" bindtap="setRating" data-star="{{item}}">★</text>
+      </view>
+      <text class="rating-text">{{ratingMap[rating]}}</text>
+    </view>
+
+    <!-- 评价内容 -->
+    <view class="content-row">
+      <text class="content-label">评价内容</text>
+      <textarea class="content-input" placeholder="分享您的定制体验吧..." value="{{content}}" bindinput="onContentInput" maxlength="500"/>
+      <text class="char-count">{{content.length}}/500</text>
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="image-row">
+      <text class="content-label">晒图（选填）</text>
+      <view class="image-grid">
+        <view class="image-item" wx:for="{{images}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}"/>
+          <view class="image-remove tappable" bindtap="removeImage" data-index="{{index}}">✕</view>
+        </view>
+        <view class="image-add tappable" wx:if="{{images.length < 6}}" bindtap="chooseImages">
+          <text class="add-icon">+</text>
+          <text class="add-text">{{images.length}}/6</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="btn-primary submit-btn" bindtap="submit" loading="{{uploading}}">
+      {{uploading ? '图片上传中...' : '📝 提交评价'}}
+    </button>
+  </view>
+
+  <!-- 历史评价列表 -->
+  <view class="comment-list" wx:if="{{myComments.length > 0}}">
+    <text class="section-title">📋 {{orderId ? '我的历史评价' : '全部评价'}}（{{myComments.length}}条）</text>
+
+    <view class="comment-item" wx:for="{{myComments}}" wx:key="id">
+      <!-- 用户信息 -->
+      <view class="comment-user" wx:if="{{item.userNickname}}">
+        <image class="user-avatar" src="{{item.userAvatar || '/static/images/avatar.png'}}" mode="aspectFill"/>
+        <text class="user-name">{{item.userNickname}}</text>
+      </view>
+
+      <!-- 商品信息 -->
+      <view class="comment-product" wx:if="{{item.styleName}}">
+        <text class="product-tag">🎁 {{item.styleName}}{{item.fabricName ? ' · ' + item.fabricName : ''}}</text>
+      </view>
+
+      <!-- 评分 -->
+      <view class="comment-header">
+        <view class="stars small">
+          <text class="star active" wx:for="{{item.rating}}" wx:key="*this">★</text>
+        </view>
+        <text class="comment-time">{{item.createTime}}</text>
+      </view>
+
+      <!-- 评价内容 -->
+      <text class="comment-content">{{item.content}}</text>
+
+      <!-- 评价图片 -->
+      <view class="comment-images" wx:if="{{item.images}}">
+        <image wx:for="{{item.images.split(',')}}" wx:key="*this" wx:if="{{item}}"
+          src="{{item}}" mode="aspectFill" class="comment-img"
+          bindtap="previewCommentImage" data-urls="{{item.images.split(',')}}" data-current="{{item}}"/>
+      </view>
+
+      <!-- 商家回复 -->
+      <view class="comment-reply" wx:if="{{item.reply}}">
+        <text class="reply-label">💬 商家回复：</text>
+        <text class="reply-content">{{item.reply}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{myComments.length === 0 && !orderId}}">
+    <text class="empty-icon">📝</text>
+    <text>暂无评价记录</text>
+    <text class="empty-hint">完成订单后可对商品进行评价</text>
+  </view>
+</view>

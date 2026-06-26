@@ -1,0 +1,9 @@
+{
+  "name": "pet-custom-miniprogram",
+  "version": "1.0.0",
+  "description": "宠儿定制 - 宠物服装定制小程序",
+  "private": true,
+  "dependencies": {
+    "@babel/runtime": "^7.24.0"
+  }
+}

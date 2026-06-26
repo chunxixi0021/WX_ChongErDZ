@@ -1,0 +1,79 @@
+<wxs module="img" src="../../utils/image.wxs"></wxs>
+<view class="container tab-page">
+  <!-- 轮播图 -->
+  <swiper class="banner" indicator-dots autoplay circular interval="3000">
+    <swiper-item>
+      <view class="banner-item" style="background: linear-gradient(135deg, #8AB86D, #A8D5A0);">
+        <text class="banner-title">🌿 为爱宠定制专属服装</text>
+        <text class="banner-desc">精选款式 · 个性面料 · 实时预览</text>
+      </view>
+    </swiper-item>
+    <swiper-item>
+      <view class="banner-item" style="background: linear-gradient(135deg, #E8A87C, #F5D5B8);">
+        <text class="banner-title">🦋 萌宠时尚新潮流</text>
+        <text class="banner-desc">Canvas实时预览定制效果</text>
+      </view>
+    </swiper-item>
+    <swiper-item>
+      <view class="banner-item" style="background: linear-gradient(135deg, #A8D8EA, #D4EEF5);">
+        <text class="banner-title">🌸 专属定制贴心服务</text>
+        <text class="banner-desc">记录宠物尺寸 · 精准裁剪</text>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 快捷入口 -->
+  <view class="quick-entry">
+    <view class="entry-item tappable" bindtap="goCustom">
+      <view class="entry-icon" style="background: rgba(184,212,168,0.25);">
+        <text>🎨</text>
+      </view>
+      <text class="entry-text">✨ 开始定制</text>
+    </view>
+    <view class="entry-item tappable" bindtap="goPet">
+      <view class="entry-icon" style="background: rgba(245,213,184,0.25);">
+        <text>🐕</text>
+      </view>
+      <text class="entry-text">🐾 我的宠物</text>
+    </view>
+    <view class="entry-item tappable" bindtap="goOrder">
+      <view class="entry-icon" style="background: rgba(168,216,234,0.25);">
+        <text>📦</text>
+      </view>
+      <text class="entry-text">我的订单</text>
+    </view>
+    <view class="entry-item tappable" bindtap="goTryOn">
+      <view class="entry-icon" style="background: rgba(168,216,234,0.35);">
+        <text>📸</text>
+      </view>
+      <text class="entry-text">AR试穿</text>
+    </view>
+  </view>
+
+  <!-- 推荐款式 -->
+  <view class="section-header">
+    <text class="deco">🔥</text>
+    <text class="title">热门款式</text>
+    <text class="deco">🐾</text>
+    <text class="more tappable" bindtap="goCategory">更多 ›</text>
+  </view>
+
+  <view class="style-list">
+    <view class="style-card tappable" wx:for="{{styles}}" wx:key="id" bindtap="goStyleDetail" data-id="{{item.id}}">
+      <image class="style-img" src="{{img.fix(item.image)}}" mode="aspectFill" lazy-load binderror="onImgError"/>
+      <view class="style-info">
+        <text class="style-name">{{item.name}}</text>
+        <text class="style-category">{{item.category}}</text>
+        <view class="style-price">
+          <text class="price-symbol">¥</text>
+          <text class="price-num">{{item.price}}</text>
+          <text class="price-start">起</text>
+        </view>
+      </view>
+      <view class="custom-btn" catchtap="startCustom" data-id="{{item.id}}">✂️ 定制</view>
+    </view>
+  </view>
+
+  <view class="leaf-divider">🍃 🌸 🍃</view>
+  <view style="height: 40rpx;"></view>
+</view>
